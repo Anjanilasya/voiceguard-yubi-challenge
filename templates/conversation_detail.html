@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Conversation{% endblock %}
+{% block heading %}Conversation inspector{% endblock %}
+{% block subtitle %}Masked transcript, highlighted findings, and recommended actions{% endblock %}
+{% block content %}
+  <section class="kpis" id="detailKpis"></section>
+  <section class="grid-2">
+    <article class="card">
+      <h2>Transcript</h2>
+      <div id="transcript" class="transcript"></div>
+    </article>
+    <article class="card">
+      <h2>Findings</h2>
+      <div id="findings"></div>
+    </article>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script>
+    window.VOICEGUARD_CONVERSATION_ID = {{ conversation_id|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+{% endblock %}

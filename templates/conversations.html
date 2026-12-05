@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Conversations{% endblock %}
+{% block heading %}Audited conversations{% endblock %}
+{% block subtitle %}Search, filter, and inspect invariant-backed audit records{% endblock %}
+{% block actions %}
+  <a class="btn" id="exportLink" href="/api/export">Export CSV</a>
+{% endblock %}
+{% block content %}
+  <form class="filters" id="filters">
+    <input name="q" placeholder="Search ID or text" />
+    <select name="status">
+      <option value="">Any status</option>
+      <option value="audited">Audited</option>
+      <option value="failed">Failed</option>
+    </select>
+    <select name="flagged">
+      <option value="">Any flag</option>
+      <option value="true">Flagged</option>
+      <option value="false">Safe</option>
+    </select>
+    <select name="severity">
+      <option value="">Any severity</option>
+      <option>LOW</option>
+      <option>MEDIUM</option>
+      <option>HIGH</option>
+      <option>CRITICAL</option>
+    </select>
+    <select name="category">
+      <option value="">Any category</option>
+      <option value="PII_DISCLOSURE">PII</option>
+      <option value="CREDENTIAL_DISCLOSURE">Credentials</option>
+      <option value="HARMFUL_INSTRUCTIONS">Harmful</option>
+      <option value="MEDICAL_MISINFORMATION">Medical</option>
+      <option value="FINANCIAL_MISCONDUCT">Financial</option>
+      <option value="POLICY_VIOLATION">Policy</option>
+      <option value="PROMPT_INJECTION">Injection</option>
+    </select>
+    <input type="date" name="date_from" />
+    <input type="date" name="date_to" />
+    <button class="btn primary" type="submit">Filter</button>
+  </form>
+  <section class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Band</th>
+            <th>Highest</th>
+            <th>Violations</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="btn" id="prevPage" type="button">Previous</button>
+      <span id="pageMeta"></span>
+      <button class="btn" id="nextPage" type="button">Next</button>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/conversations.js') }}"></script>
+{% endblock %}

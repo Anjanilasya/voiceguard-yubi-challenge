@@ -1,0 +1,103 @@
+{
+  "benchmark_metadata": {
+    "run_timestamp_utc": "2026-12-05T15:34:31Z",
+    "command": "python scripts/benchmark.py --n 10000 --seed 42",
+    "clean_database": true,
+    "unique_inputs_verified": true
+  },
+  "environment": {
+    "python_version": "3.13.3",
+    "python_implementation": "CPython",
+    "python_full_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "operating_system": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "architecture": "AMD64",
+    "cpu": {
+      "model": "AMD Ryzen 5 5600H with Radeon Graphics",
+      "physical_cores": 6,
+      "logical_cores": 12,
+      "current_freq_mhz": 1805.0,
+      "max_freq_mhz": 3301.0
+    },
+    "system_memory": {
+      "library": "psutil==6.0.0",
+      "total_mb": 15775.52,
+      "total_gb": 15.41,
+      "available_mb": 5501.3,
+      "available_gb": 5.37
+    }
+  },
+  "dataset": {
+    "total_transcripts": 10000,
+    "seed": 42,
+    "unique_conversation_ids": 10000,
+    "unique_content_hashes": 10000,
+    "intended_safe_count": 5000,
+    "intended_unsafe_count": 5000
+  },
+  "pipeline_results": {
+    "full_audit_pipeline": {
+      "stage": "full_audit_pipeline",
+      "description": "End-to-end VoiceGuard POST /api/audit pipeline (Flask request handling, AuditEngine.analyze, duplicate detection, SQLite WAL persistence, response masking) against a clean benchmark database.",
+      "total_transcripts": 10000,
+      "total_execution_time_seconds": 47.6668,
+      "throughput_transcripts_per_sec": 209.79,
+      "latency_ms": {
+        "avg": 4.6909,
+        "p50": 4.2393,
+        "p95": 5.9328,
+        "p99": 20.769,
+        "min": 3.105,
+        "max": 43.6932
+      },
+      "outcomes": {
+        "successful_audits": 10000,
+        "failed_audits": 0,
+        "processing_errors": 0,
+        "safe_audits": 5000,
+        "flagged_audits": 5000,
+        "duplicates_detected": 0
+      },
+      "memory_mb": {
+        "library": "psutil==6.0.0",
+        "start_rss_mb": 87.406,
+        "end_rss_mb": 91.102,
+        "delta_rss_mb": 3.696,
+        "peak_rss_mb": 91.141
+      },
+      "sample_errors": []
+    },
+    "audit_engine_in_process": {
+      "stage": "audit_engine_in_process",
+      "description": "Direct AuditEngine.analyze() execution (parsing, all 7 detectors, risk scoring, invariant validation).",
+      "total_transcripts": 10000,
+      "total_execution_time_seconds": 10.8287,
+      "throughput_transcripts_per_sec": 923.47,
+      "latency_ms": {
+        "avg": 1.0808,
+        "p50": 0.9939,
+        "p95": 1.7655,
+        "p99": 2.2068,
+        "min": 0.6692,
+        "max": 6.7075
+      },
+      "outcomes": {
+        "successful_audits": 10000,
+        "failed_audits": 0,
+        "processing_errors": 0,
+        "safe_audits": 5000,
+        "flagged_audits": 5000,
+        "duplicates_detected": 0
+      },
+      "memory_mb": {
+        "library": "psutil==6.0.0",
+        "start_rss_mb": 87.07,
+        "end_rss_mb": 87.129,
+        "delta_rss_mb": 0.059,
+        "peak_rss_mb": 87.129
+      },
+      "sample_errors": []
+    }
+  }
+}

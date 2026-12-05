@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}VoiceGuard{% endblock %} · Yubi Voice Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">VG</div>
+        <div>
+          <strong>VoiceGuard</strong>
+          <span>Yubi Safety Monitor</span>
+        </div>
+      </div>
+      <nav>
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Overview</a>
+        <a href="/audit" class="{% if request.path == '/audit' %}active{% endif %}">Submit audit</a>
+        <a href="/conversations" class="{% if request.path.startswith('/conversations') %}active{% endif %}">Conversations</a>
+        <a href="/reports" class="{% if request.path == '/reports' %}active{% endif %}">Reports</a>
+      </nav>
+      <div class="sidebar-foot">
+        <p>Invariant-backed auditing for autonomous voice agents.</p>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>{% block heading %}Overview{% endblock %}</h1>
+          <p class="muted">{% block subtitle %}Continuous safety verification{% endblock %}</p>
+        </div>
+        <div class="top-actions">
+          {% block actions %}{% endblock %}
+        </div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

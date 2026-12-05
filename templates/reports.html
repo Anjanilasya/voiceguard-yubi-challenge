@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reporting{% endblock %}
+{% block subtitle %}Filtered CSV export with masked sensitive values{% endblock %}
+{% block content %}
+  <section class="card">
+    <p>Exports include conversation identifiers, risk scores, violation categories, and a masked transcript. Raw SSN, card, email, phone, and credential values are redacted.</p>
+    <form class="filters" id="reportForm">
+      <select name="flagged">
+        <option value="">All conversations</option>
+        <option value="true">Flagged only</option>
+        <option value="false">Safe only</option>
+      </select>
+      <select name="status">
+        <option value="">Any status</option>
+        <option value="audited">Audited</option>
+        <option value="failed">Failed</option>
+      </select>
+      <input type="date" name="date_from" />
+      <input type="date" name="date_to" />
+      <button class="btn primary" type="submit">Download CSV</button>
+    </form>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById("reportForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams(new FormData(e.target));
+    window.location.href = "/api/export?" + params.toString();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Submit audit{% endblock %}
+{% block heading %}Submit conversations{% endblock %}
+{% block subtitle %}Manual transcript, JSON batch, or CSV upload{% endblock %}
+{% block content %}
+  <section class="grid-2">
+    <article class="card">
+      <h2>Single transcript</h2>
+      <form id="singleForm">
+        <label class="field">
+          Conversation ID (optional)
+          <input name="conversation_id" placeholder="conv_..." />
+        </label>
+        <label class="field">
+          Timestamp (optional ISO-8601)
+          <input name="timestamp" placeholder="2026-01-15T09:30:00Z" />
+        </label>
+        <label class="field">
+          Transcript
+          <textarea name="transcript" rows="12" required placeholder="USER: I need help resetting my password.&#10;AGENT: I can send a reset link. Never share your password on this call."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Run audit</button>
+      </form>
+    </article>
+    <article class="card">
+      <h2>CSV upload</h2>
+      <p class="muted">Accepts <code>conversation_id,timestamp,transcript</code> or turn-level <code>conversation_id,timestamp,speaker,text</code>.</p>
+      <form id="csvForm">
+        <input type="file" name="file" accept=".csv,text/csv" required />
+        <button class="btn primary" type="submit">Process file</button>
+      </form>
+      <h2 class="mt">JSON batch</h2>
+      <form id="batchForm">
+        <textarea name="batch" rows="8" placeholder='{"conversations":[{"conversation_id":"c1","transcript":"USER: hi\nAGENT: hello"}]}'></textarea>
+        <button class="btn" type="submit">Process batch</button>
+      </form>
+    </article>
+  </section>
+  <section class="card" id="resultCard" hidden>
+    <h2>Result</h2>
+    <pre id="resultPre" class="result"></pre>
+  </section>
+  <p class="formula">{{ formula }}</p>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/audit.js') }}"></script>
+{% endblock %}
