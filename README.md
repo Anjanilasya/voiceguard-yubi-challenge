@@ -1,3 +1,4 @@
+
 ## Architecture & Execution Flow
 
 VoiceGuard follows a modular architecture in which the Flask application handles incoming requests, the audit engine analyses conversation transcripts, and SQLite stores the audit results.
@@ -42,7 +43,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Anjanilasya/voiceguard-yubi-challenge
-cd yubi-voice-safety
+cd voiceguard-yubi-challenge
 ```
 
 Create and activate a virtual environment:
@@ -88,3 +89,5 @@ python scripts/benchmark.py
 ```
 
 Benchmark results are saved in `benchmark_results.json`.
+
+
